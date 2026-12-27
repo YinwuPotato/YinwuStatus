@@ -1,0 +1,7 @@
+name: YinwuStatus
+version: 1.0.1
+main: io.yinwu.status.YinwuStatus
+api-version: '1.20'
+folia-supported: true
+authors: [Yinwu]
+description: 把本服 TPS/MSPT 写进 plugins/YinwuStatus/status.json，供桌面挂件读取
