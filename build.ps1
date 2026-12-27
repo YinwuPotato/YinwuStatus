@@ -1,4 +1,4 @@
-﻿# YinwuStatus 构建：单次编译，Paper 1.20.1 / 1.21 / Canvas 26.3 通用。
+﻿# YinwuStatus 构建：单次编译，Paper 1.20.1 / 1.21 / Canvas 26.4.1 通用。
 # 用法：.\build.ps1            只出 jar
 #       .\build.ps1 -Deploy   出 jar 后复制到各服的 plugins 目录（重启后生效）
 param([switch]$Deploy)
@@ -21,7 +21,7 @@ $sources = Get-ChildItem -LiteralPath (Join-Path $PSScriptRoot 'src\main\java') 
 & $javac -encoding UTF-8 --release 17 -proc:none -d $out -cp $api $sources
 if ($LASTEXITCODE -ne 0) { throw 'javac 失败' }
 
-$target = Join-Path $PSScriptRoot 'yinwu-status-1.0.1.jar'
+$target = Join-Path $PSScriptRoot 'yinwu-status-1.0.2.jar'
 & $jarTool --create --file $target -C $out . -C (Join-Path $PSScriptRoot 'src\main\resources') .
 if ($LASTEXITCODE -ne 0) { throw 'jar 打包失败' }
 Write-Host "[OK] $target"
